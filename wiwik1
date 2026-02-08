@@ -1,0 +1,100 @@
+import React from 'react';
+
+interface PaywallModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const PaywallModal: React.FC<PaywallModalProps> = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+
+  // --- KONFIGURASI LINK PEMBAYARAN ---
+  // PENTING: Ganti nomor di bawah ini dengan nomor WhatsApp Anda (format: 628...)
+  const WA_NUMBER = "6282114447586"; 
+  
+  // Link Pembayaran Bulanan
+  const handleMonthly = () => {
+    const text = encodeURIComponent("Halo Admin Wiwik Mutty, saya mau berlangganan paket BULANAN (Rp 49.000). Mohon info pembayaran.");
+    window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, '_blank');
+  };
+
+  // Link Pembayaran Lifetime
+  const handleLifetime = () => {
+    const text = encodeURIComponent("Halo Admin Wiwik Mutty, saya mau beli paket LIFETIME (Rp 199.000). Mohon info pembayaran.");
+    window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, '_blank');
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose}></div>
+      <div className="bg-white rounded-3xl shadow-2xl z-10 max-w-lg w-full overflow-hidden transform transition-all scale-100 relative">
+        <button onClick={onClose} className="absolute top-4 right-4 text-white/70 hover:text-white bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center transition">✕</button>
+        
+        <div className="bg-gradient-to-br from-emerald-600 to-emerald-900 p-8 text-white text-center relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+          <h2 className="text-3xl font-bold mb-2 relative z-10">Upgrade ke CatatUang Pro</h2>
+          <p className="text-emerald-100 relative z-10">Investasi kecil untuk masa depan finansial yang besar.</p>
+        </div>
+        
+        <div className="p-8">
+          <div className="space-y-4 mb-8">
+             <div className="flex items-start gap-3">
+               <div className="bg-emerald-100 p-1 rounded-full text-emerald-600 font-bold">✓</div>
+               <div>
+                  <h4 className="font-bold text-slate-800">Catat Transaksi Tanpa Batas</h4>
+                  <p className="text-xs text-slate-500">Versi gratis terbatas hanya 5 transaksi. Buka akses unlimited.</p>
+               </div>
+             </div>
+             <div className="flex items-start gap-3">
+               <div className="bg-emerald-100 p-1 rounded-full text-emerald-600 font-bold">✓</div>
+               <div>
+                  <h4 className="font-bold text-slate-800">Analisis Pajak Coretax 2026</h4>
+                  <p className="text-xs text-slate-500">Hitung otomatis PPh 21 TER dan estimasi pajak tahunan.</p>
+               </div>
+             </div>
+             <div className="flex items-start gap-3">
+               <div className="bg-emerald-100 p-1 rounded-full text-emerald-600 font-bold">✓</div>
+               <div>
+                  <h4 className="font-bold text-slate-800">Strategi Emas & Saham</h4>
+                  <p className="text-xs text-slate-500">Kalkulator profit, dividen, dan proyeksi nilai aset 10 tahun.</p>
+               </div>
+             </div>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4">
+             <button 
+               onClick={handleMonthly}
+               className="border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 rounded-xl p-4 text-center transition group relative"
+             >
+                <h5 className="text-slate-500 text-sm mb-1">Bulanan</h5>
+                <p className="text-2xl font-bold text-slate-800">Rp 49rb<span className="text-xs font-normal">/bln</span></p>
+                <span className="block mt-2 text-xs font-bold text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity">Pilih Paket</span>
+             </button>
+             
+             <button 
+               onClick={handleLifetime}
+               className="border-2 border-emerald-500 bg-emerald-50 hover:bg-emerald-100 rounded-xl p-4 text-center transition relative overflow-hidden ring-2 ring-emerald-200 ring-offset-2 hover:scale-105 transform duration-200"
+             >
+                <div className="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] px-2 py-0.5 rounded-bl-lg font-bold">HEMAT 70%</div>
+                <h5 className="text-emerald-700 text-sm font-bold mb-1">Lifetime (Sekali Bayar)</h5>
+                <p className="text-2xl font-bold text-slate-800">Rp 199rb</p>
+             </button>
+          </div>
+
+          <button 
+            onClick={handleLifetime}
+            className="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl shadow-lg transform transition active:scale-95 flex justify-center items-center gap-2"
+          >
+            <span>🚀</span> Aktifkan Fitur Pro Sekarang
+          </button>
+          
+          <p className="text-center text-xs text-slate-400 mt-4">
+            Akan diarahkan ke WhatsApp Admin untuk pembayaran via QRIS/Transfer.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PaywallModal;
